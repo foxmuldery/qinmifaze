@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>亲密法则 | 前端原型</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="phone-frame" aria-label="亲密法则前端模拟">
+        <header class="topbar">
+          <button class="icon-button" id="backButton" type="button" aria-label="返回">
+            <span aria-hidden="true">‹</span>
+          </button>
+          <div>
+            <p class="eyebrow">私密偏好匹配</p>
+            <h1>亲密法则</h1>
+          </div>
+          <button class="icon-button" id="resetButton" type="button" aria-label="重置">
+            <span aria-hidden="true">↻</span>
+          </button>
+        </header>
+
+        <div class="progress-wrap" aria-hidden="true">
+          <span id="progressBar"></span>
+        </div>
+
+        <section class="screen active" id="screenWelcome">
+          <div class="hero-panel">
+            <p class="age-gate">18+ 成人私密沟通工具</p>
+            <h2>男同性恋版：事前、事中、事后，直接对齐偏好和边界。</h2>
+            <p>
+              两个人分别完成答题，只展示交集、差异和红线。任何结果都不替代当下同意。
+            </p>
+          </div>
+
+          <div class="choice-row">
+            <button class="primary-button" id="startButton" type="button">创建一次匹配</button>
+            <button class="secondary-button" id="joinButton" type="button">输入邀请码</button>
+          </div>
+
+          <div class="privacy-strip">
+            <span>匿名</span>
+            <span>一次性房间</span>
+            <span>默认过期</span>
+          </div>
+        </section>
+
+        <section class="screen" id="screenRoom">
+          <div class="room-card">
+            <p class="eyebrow">本次匹配码</p>
+            <strong>QMFZ-0427</strong>
+            <p>把二维码或口令发给对方。原型中会自动模拟对方完成。</p>
+          </div>
+
+          <div class="person-switch" role="group" aria-label="答题身份">
+            <button class="active" data-person="me" type="button">我</button>
+            <button data-person="partner" type="button">对方</button>
+          </div>
+
+          <button class="primary-button" id="beginQuizButton" type="button">开始答题</button>
+        </section>
+
+        <section class="screen" id="screenQuiz">
+          <div class="quiz-meta">
+            <p id="questionCategory">基础边界</p>
+            <span id="questionCounter">1 / 8</span>
+          </div>
+          <h2 id="questionTitle">题目</h2>
+          <p id="questionHint" class="hint"></p>
+
+          <div class="answer-grid" id="answerGrid"></div>
+        </section>
+
+        <section class="screen" id="screenSafety">
+          <h2>安全词与照顾</h2>
+          <p class="hint">原型先用本地输入模拟，实际版本建议默认不长期保存。</p>
+
+          <label class="field">
+            <span>安全词</span>
+            <input id="safeWordInput" type="text" maxlength="12" value="红灯" />
+          </label>
+
+          <label class="field">
+            <span>暂停信号</span>
+            <input id="pauseSignalInput" type="text" maxlength="20" value="拍三下或说黄灯" />
+          </label>
+
+          <label class="field">
+            <span>事后照顾</span>
+            <textarea id="aftercareInput" rows="4">拥抱、喝水、确认感受，不复盘指责。</textarea>
+          </label>
+
+          <button class="primary-button" id="finishSafetyButton" type="button">生成匹配报告</button>
+        </section>
+
+        <section class="screen" id="screenBDSMIntro">
+          <div class="room-card">
+            <p class="eyebrow">附加题</p>
+            <strong>BDSM 喜好</strong>
+            <p>
+              如果你对支配、服从、束缚、羞辱、疼痛或控制感没有兴趣，可以直接跳过。跳过后报告不会展示 BDSM 项。
+            </p>
+          </div>
+
+          <div class="choice-row">
+            <button class="primary-button" id="startBdsmButton" type="button">继续答 BDSM</button>
+            <button class="secondary-button" id="skipBdsmButton" type="button">跳过附加题</button>
+          </div>
+        </section>
+
+        <section class="screen" id="screenWaiting">
+          <div class="waiting-mark" aria-hidden="true"></div>
+          <h2>等待对方完成</h2>
+          <p class="hint">原型正在填充一份模拟答案，用来展示匹配结果。</p>
+        </section>
+
+        <section class="screen" id="screenReport">
+          <div class="score-band">
+            <p>本次匹配度</p>
+            <strong id="matchScore">--%</strong>
+            <span id="scoreLabel">正在计算</span>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="报告分类">
+            <button class="active" data-tab="shared" type="button">绿灯</button>
+            <button data-tab="discuss" type="button">黄灯</button>
+            <button data-tab="limits" type="button">红灯</button>
+          </div>
+
+          <div class="report-list" id="reportList"></div>
+
+          <div class="safety-summary">
+            <h3>本次安全约定</h3>
+            <p id="safeWordSummary"></p>
+            <p id="aftercareSummary"></p>
+          </div>
+
+          <button class="secondary-button" id="restartButton" type="button">重新模拟一次</button>
+        </section>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
